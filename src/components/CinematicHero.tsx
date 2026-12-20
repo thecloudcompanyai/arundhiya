@@ -48,8 +48,8 @@ export default function CinematicHero({
     const ctx = gsap.context(() => {
       gsap.set(bgs, { autoAlpha: 0 });
       gsap.set(bgs[0], { autoAlpha: 1 });
-      gsap.set(texts, { autoAlpha: 0 });
-      gsap.set(imgs, { autoAlpha: 0 });
+      gsap.set(texts, { autoAlpha: 0, willChange: 'transform, opacity' });
+      gsap.set(imgs, { autoAlpha: 0, willChange: 'transform, opacity' });
       gsap.set(finalElement, { autoAlpha: 0 });
       gsap.set(finalTitle, { autoAlpha: 0, xPercent: -18 });
       finalImages.forEach((image, i) =>
@@ -194,7 +194,6 @@ export default function CinematicHero({
                 : mobile
                   ? 'clamp(3.6rem, 18vw, 8rem)'
                   : 'clamp(4rem, 12vw, 13rem)',
-              textShadow: '0 4px 60px rgba(0,0,0,0.35)',
             }}
           >
             {category.headline}
@@ -210,15 +209,24 @@ export default function CinematicHero({
         >
           <div className="relative w-full max-w-[780px]">
             <div
-              className="absolute -inset-12 rounded-full opacity-60 blur-3xl"
-              style={{ background: `radial-gradient(circle, ${category.colorLight} 0%, transparent 70%)` }}
+              className="absolute -inset-16"
+              style={{
+                background: `radial-gradient(closest-side, ${category.colorLight}B3 0%, ${category.colorLight}40 45%, transparent 72%)`,
+              }}
             />
             <img
               src={category.heroImage}
               alt={category.name}
               loading="eager"
+              decoding="async"
               className="relative mx-auto block max-h-[34vh] w-full object-contain md:max-h-[68vh]"
-              style={{ filter: 'drop-shadow(0 42px 45px rgba(0,0,0,0.42))' }}
+            />
+            <div
+              className="absolute -bottom-6 left-1/2 h-16 w-3/4 -translate-x-1/2 md:-bottom-10 md:h-20"
+              style={{
+                background:
+                  'radial-gradient(closest-side, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.18) 55%, transparent 75%)',
+              }}
             />
           </div>
         </div>
