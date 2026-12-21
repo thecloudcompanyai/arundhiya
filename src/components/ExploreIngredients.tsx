@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import { CATEGORIES } from '@/lib/data';
+import { PRODUCT_CATEGORIES } from '@/lib/products';
 
 export default function ExploreIngredients({
   onSelect,
@@ -22,7 +22,7 @@ export default function ExploreIngredients({
           transition={{ duration: 0.6 }}
           className="text-center font-body text-xs uppercase tracking-[0.35em] text-emerald-300"
         >
-          Six Categories · One Trusted Source
+          Seven Categories · One Trusted Source
         </motion.p>
         <motion.h2
           initial={{ opacity: 0, y: 30 }}
@@ -34,8 +34,8 @@ export default function ExploreIngredients({
           Explore Our Ingredients
         </motion.h2>
 
-        <div className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-6">
-          {CATEGORIES.map((c, i) => (
+        <div className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-7">
+          {PRODUCT_CATEGORIES.map((c, i) => (
             <motion.button
               key={c.id}
               onClick={() => onSelect(c.id)}
@@ -49,11 +49,11 @@ export default function ExploreIngredients({
             >
               <div className="relative aspect-[3/4] overflow-hidden">
                 <img
-                  src={c.cardImage}
+                  src={c.image}
                   alt={c.name}
                   loading="lazy"
                   className={`h-full w-full transition-transform duration-700 group-hover:scale-110 ${
-                    c.cardImage.startsWith('/') ? 'object-contain p-2' : 'object-cover'
+                    c.image.startsWith('/') ? 'object-contain p-2' : 'object-cover'
                   }`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />

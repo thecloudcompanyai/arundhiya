@@ -1,9 +1,15 @@
 import { useEffect, useState } from 'react';
-import { Sprout } from 'lucide-react';
-
 const LINKS = ['Home', 'About', 'Ingredients', 'Industries', 'Contact'];
 
-export default function Navbar({ onQuote }: { onQuote: () => void }) {
+export default function Navbar({
+  onQuote,
+  onNavigate,
+  productsPage,
+}: {
+  onQuote: () => void;
+  onNavigate: (label: string) => void;
+  productsPage: boolean;
+}) {
   const [solid, setSolid] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -15,24 +21,23 @@ export default function Navbar({ onQuote }: { onQuote: () => void }) {
 
   const go = (label: string) => {
     setMenuOpen(false);
-    const id = label.toLowerCase();
-    if (id === 'home') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    onNavigate(label);
   };
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        solid ? 'bg-ink/90 backdrop-blur-md' : 'bg-transparent'
+        solid || productsPage ? 'bg-ink/95 backdrop-blur-md' : 'bg-transparent'
       }`}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
         <button onClick={() => go('Home')} className="flex items-center gap-2 text-white">
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-white/15 backdrop-blur">
-            <Sprout className="h-5 w-5 text-emerald-300" />
+          <span className="grid h-10 w-10 place-items-center overflow-hidden rounded-full bg-white/10 backdrop-blur">
+            <img
+              src="/Glossy_Gold_and_Green_Leaf_Emblem_(1).png"
+              alt="Arundhiya Foods & Naturals"
+              className="h-full w-full object-contain"
+            />
           </span>
           <span className="text-left leading-tight">
             <span className="block font-condensed text-sm font-semibold uppercase tracking-[0.18em]">

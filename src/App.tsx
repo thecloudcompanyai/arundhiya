@@ -7,7 +7,10 @@ import About from '@/components/About';
 import Industries from '@/components/Industries';
 import Footer from '@/components/Footer';
 import QuoteModal from '@/components/QuoteModal';
+import ProductsPage from '@/components/ProductsPage';
 import { CATEGORIES } from '@/lib/data';
+
+type Page = 'home' | 'products';
 
 function preload(src: string) {
   return new Promise<void>((resolve) => {
@@ -19,12 +22,14 @@ function preload(src: string) {
 }
 
 export default function App() {
+  const [page, setPage] = useState<Page>('home');
+  const [productCategory, setProductCategory] = useState<string | undefined>();
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [quoteCategory, setQuoteCategory] = useState<string | undefined>();
 
   useEffect(() => {
     let cancelled = false;
-    const urls = CATEGORIES.flatMap((c) => [c.heroImage, c.cardImage]);
+    const urls = CATEGORIES.flatMap((category) => [category.heroImage, category.cardImage]);
     Promise.all(urls.map(preload)).then(() => {
       if (!cancelled) document.documentElement.style.setProperty('--images-loaded', '1');
     });
@@ -38,31 +43,55 @@ export default function App() {
     setQuoteOpen(true);
   }, []);
 
-  const scrollToCatalogue = useCallback((categoryId: string) => {
-    const index = CATEGORIES.findIndex((c) => c.id === categoryId);
-    if (index >= 0) {
-      const tabs = document.querySelectorAll('[data-catalogue-tabs] button');
-      tabs[index]?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+  const openProducts = useCallback((categoryId?: string) => {
+    setProductCategory(categoryId);
+    setPage('products');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const navigate = useCallback((label: string) => {
+    const id = label.toLowerCase();
+    if (id === 'ingredients') {
+      openProducts();
+      return;
     }
-    document.getElementById('catalogue')?.scrollIntoView({ behavior: 'smooth' });
+    setPage('home');
+    if (id === 'home') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    window.setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    }, 0);
+  }, [openProducts]);
+
+  const backToHome = useCallback(() => {
+    setPage('home');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   return (
     <div className="font-body antialiased">
-      <Navbar onQuote={openQuote} />
-      <main>
-        <CinematicHero
-          onExplore={() =>
-            document.getElementById('ingredients')?.scrollIntoView({ behavior: 'smooth' })
-          }
-          onQuote={openQuote}
-        />
-        <ExploreIngredients onSelect={scrollToCatalogue} />
-        <Catalogue />
-        <About />
-        <Industries />
-      </main>
-      <Footer onQuote={openQuote} />
+      <Navbar
+        onQuote={openQuote}
+        onNavigate={navigate}
+        productsPage={page === 'products'}
+      />
+      {page === 'products' ? (
+        <ProductsPage onBack={backToHome} initialCategory={productCategory} />
+      ) : (
+        <>
+          <main>
+            <CinematicHero onExplore={() => openProducts()} onQuote={openQuote} />
+            <ExploreIngredients onSelect={openProducts} />
+            <Catalogue />
+            <About />
+            <Industries />
+          </main>
+          <Footer onQuote={openQuote} />
+        </>
+      )}
+      {page === 'products' && <Footer onQuote={openQuote} />}
       <QuoteModal
         open={quoteOpen}
         onClose={() => setQuoteOpen(false)}

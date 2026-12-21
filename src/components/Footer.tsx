@@ -1,5 +1,4 @@
-import { Sprout } from 'lucide-react';
-import { CATEGORIES } from '@/lib/data';
+import { PRODUCT_CATEGORIES } from '@/lib/products';
 
 export default function Footer({ onQuote }: { onQuote: () => void }) {
   return (
@@ -20,8 +19,12 @@ export default function Footer({ onQuote }: { onQuote: () => void }) {
         <div className="mt-16 grid gap-10 border-t border-white/10 pt-10 md:grid-cols-3">
           <div>
             <div className="flex items-center gap-2">
-              <span className="grid h-9 w-9 place-items-center rounded-full bg-white/10">
-                <Sprout className="h-5 w-5 text-emerald-300" />
+              <span className="grid h-9 w-9 place-items-center overflow-hidden rounded-full bg-white/10">
+                <img
+                  src="/Glossy_Gold_and_Green_Leaf_Emblem_(1).png"
+                  alt="Arundhiya Foods & Naturals"
+                  className="h-full w-full object-contain"
+                />
               </span>
               <span className="font-condensed text-sm font-semibold uppercase tracking-[0.18em] text-white">
                 Arundhiya
@@ -34,7 +37,7 @@ export default function Footer({ onQuote }: { onQuote: () => void }) {
           <div>
             <p className="font-condensed text-xs uppercase tracking-[0.25em] text-white/40">Categories</p>
             <ul className="mt-4 space-y-2">
-              {CATEGORIES.map((c) => (
+              {PRODUCT_CATEGORIES.map((c) => (
                 <li key={c.id}>
                   <a
                     href="#ingredients"
