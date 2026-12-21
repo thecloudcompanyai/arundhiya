@@ -2,9 +2,9 @@ import { PRODUCT_CATEGORIES } from '@/lib/products';
 
 export default function Footer({ onQuote }: { onQuote: () => void }) {
   return (
-    <footer id="contact" className="bg-ink px-5 pb-10 pt-20 lg:px-8">
+    <footer id="contact" className="theme-footer bg-ink px-5 pb-10 pt-20 lg:px-8">
       <div className="mx-auto max-w-7xl">
-        <div className="rounded-3xl bg-emerald-900/40 p-10 text-center md:p-16">
+        <div className="theme-footer-card rounded-3xl bg-emerald-900/40 p-10 text-center md:p-16">
           <h2 className="font-display text-2xl uppercase leading-tight text-white md:text-4xl">
             Ready to Source Better Ingredients?
           </h2>

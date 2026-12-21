@@ -6,12 +6,12 @@ export default function Catalogue() {
   const cat = CATEGORIES[active];
 
   return (
-    <section className="bg-[#12100D] px-5 py-24 lg:px-8">
+    <section className="theme-catalogue bg-[#12100D] px-5 py-24 lg:px-8">
       <div className="mx-auto max-w-7xl">
-        <p className="font-body text-xs uppercase tracking-[0.35em] text-emerald-300">
+        <p className="theme-catalogue-label font-body text-xs uppercase tracking-[0.35em] text-emerald-300">
           Ingredient Catalogue
         </p>
-        <h2 className="mt-3 max-w-2xl font-display text-2xl uppercase leading-tight text-white md:text-4xl">
+        <h2 className="theme-catalogue-heading mt-3 max-w-2xl font-display text-2xl uppercase leading-tight text-white md:text-4xl">
           Every Category, Documented and Traceable
         </h2>
 
@@ -20,10 +20,10 @@ export default function Catalogue() {
             <button
               key={c.id}
               onClick={() => setActive(i)}
-              className={`rounded-full px-4 py-2 font-condensed text-xs font-medium uppercase tracking-[0.16em] transition ${
+              className={`theme-catalogue-tab rounded-full px-4 py-2 font-condensed text-xs font-medium uppercase tracking-[0.16em] transition ${
                 i === active
                   ? 'bg-emerald-400 text-ink'
-                  : 'bg-white/5 text-white/60 hover:bg-white/10 hover:text-white'
+                  : 'theme-catalogue-tab-inactive bg-white/5 text-white/60 hover:bg-white/10 hover:text-white'
               }`}
             >
               {c.name}

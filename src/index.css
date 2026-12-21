@@ -6,9 +6,145 @@ html {
   scroll-behavior: smooth;
 }
 
+body {
+  background: #f4efe6;
+  color: #0e120d;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+body.app-dark {
+  background: #0e120d;
+  color: #ffffff;
+}
+
+.site-shell {
+  min-height: 100vh;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+.theme-light {
+  background: #f4efe6;
+  color: #0e120d;
+}
+
+.theme-dark {
+  background: #0e120d;
+  color: #ffffff;
+}
+
+.theme-light .theme-explore {
+  background: #f4efe6 !important;
+}
+
+.theme-light .theme-explore-heading,
+.theme-light .theme-catalogue-heading,
+.theme-light .theme-industries-heading {
+  color: #173d27 !important;
+}
+
+.theme-light .theme-explore .text-emerald-300,
+.theme-light .theme-catalogue .text-emerald-300,
+.theme-light .theme-industries .text-emerald-300,
+.theme-light .theme-products-header .text-emerald-300 {
+  color: #08734f !important;
+}
+
+.theme-light .theme-catalogue {
+  background: #e6eee2 !important;
+}
+
+.theme-light .theme-catalogue-tab-inactive {
+  background: rgba(23, 61, 39, 0.08) !important;
+  color: rgba(23, 61, 39, 0.7) !important;
+}
+
+.theme-light .theme-catalogue-tab-inactive:hover {
+  background: rgba(23, 61, 39, 0.14) !important;
+  color: #173d27 !important;
+}
+
+.theme-light .theme-industries {
+  background: #dce9dc !important;
+}
+
+.theme-light .theme-industry-card {
+  border-color: rgba(23, 61, 39, 0.16) !important;
+}
+
+.theme-light .theme-industry-card:hover {
+  border-color: rgba(23, 117, 79, 0.5) !important;
+  background: rgba(255, 255, 255, 0.5) !important;
+}
+
+.theme-light .theme-industry-label {
+  color: rgba(23, 61, 39, 0.78) !important;
+}
+
+.theme-light .theme-footer {
+  background: #dce9dc !important;
+  color: #173d27;
+}
+
+.theme-light .theme-footer-card {
+  background: #c9ddc8 !important;
+}
+
+.theme-light .theme-footer [class*='text-white'] {
+  color: #173d27 !important;
+}
+
+.theme-light .theme-footer [class*='border-white'] {
+  border-color: rgba(23, 61, 39, 0.16) !important;
+}
+
+.theme-light .theme-products-page {
+  background: #f4efe6 !important;
+  color: #173d27;
+}
+
+.theme-light .theme-product-muted {
+  color: rgba(23, 61, 39, 0.62) !important;
+}
+
+.theme-light .theme-product-muted:hover {
+  color: #173d27 !important;
+}
+
+.theme-light .theme-products-controls {
+  border-color: rgba(23, 61, 39, 0.16) !important;
+}
+
+.theme-light .theme-product-tab-inactive {
+  border-color: rgba(23, 61, 39, 0.18) !important;
+  color: rgba(23, 61, 39, 0.68) !important;
+}
+
+.theme-light .theme-product-tab-inactive:hover {
+  border-color: rgba(23, 61, 39, 0.4) !important;
+  color: #173d27 !important;
+}
+
+.theme-light .theme-products-controls label {
+  border-color: rgba(23, 61, 39, 0.18) !important;
+  background: rgba(23, 61, 39, 0.04) !important;
+}
+
+.theme-light .theme-product-input {
+  color: #173d27 !important;
+}
+
+.theme-light .theme-product-input::placeholder {
+  color: rgba(23, 61, 39, 0.45) !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  body,
+  .site-shell {
+    transition: none;
   }
 }
 

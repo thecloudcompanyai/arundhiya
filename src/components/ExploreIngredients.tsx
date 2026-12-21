@@ -10,7 +10,7 @@ export default function ExploreIngredients({
   return (
     <section
       id="ingredients"
-      className="relative overflow-hidden bg-ink px-5 py-24 lg:px-8 lg:py-32"
+      className="theme-explore relative overflow-hidden bg-ink px-5 py-24 lg:px-8 lg:py-32"
     >
       <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-[70rem] -translate-x-1/2 rounded-full bg-emerald-500/10 blur-3xl" />
 
@@ -29,7 +29,7 @@ export default function ExploreIngredients({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.7, delay: 0.1 }}
-          className="mt-4 text-center font-display text-3xl uppercase leading-tight tracking-tight text-white md:text-5xl"
+          className="theme-explore-heading mt-4 text-center font-display text-3xl uppercase leading-tight tracking-tight text-white md:text-5xl"
         >
           Explore Our Ingredients
         </motion.h2>

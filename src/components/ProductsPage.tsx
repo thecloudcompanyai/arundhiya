@@ -27,29 +27,29 @@ export default function ProductsPage({
   }, [activeCategory, query]);
 
   return (
-    <main className="min-h-screen bg-ink pb-20 pt-24 text-white">
+    <main className="theme-products-page min-h-screen bg-ink pb-20 pt-24">
       <section className="mx-auto max-w-7xl px-5 lg:px-8">
         <button
           onClick={onBack}
-          className="inline-flex items-center gap-2 font-condensed text-xs uppercase tracking-[0.2em] text-white/60 transition hover:text-white"
+          className="theme-product-muted inline-flex items-center gap-2 font-condensed text-xs uppercase tracking-[0.2em] text-white/60 transition hover:text-white"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Home
         </button>
 
-        <div className="mt-12 max-w-3xl">
+        <div className="theme-products-header mt-12 max-w-3xl">
           <p className="font-body text-xs uppercase tracking-[0.35em] text-emerald-300">
             Arundhiya Foods & Naturals
           </p>
           <h1 className="mt-4 font-display text-4xl uppercase leading-[0.95] tracking-[-0.04em] sm:text-6xl lg:text-7xl">
             Product Catalogue
           </h1>
-          <p className="mt-5 max-w-xl font-body text-sm leading-relaxed text-white/60 sm:text-base">
+          <p className="theme-product-muted mt-5 max-w-xl font-body text-sm leading-relaxed text-white/60 sm:text-base">
             Explore our official range of oils, oleoresins, powders, extracts, colours and masala powders.
           </p>
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-y border-white/10 py-5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="theme-products-controls mt-12 flex flex-col gap-4 border-y border-white/10 py-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible">
             {PRODUCT_CATEGORIES.map((category) => (
               <button
@@ -61,7 +61,7 @@ export default function ProductsPage({
                 className={`shrink-0 rounded-full border px-4 py-2 font-condensed text-xs uppercase tracking-[0.13em] transition ${
                   activeCategory.id === category.id
                     ? 'border-transparent text-white'
-                    : 'border-white/15 text-white/60 hover:border-white/40 hover:text-white'
+                    : 'theme-product-tab-inactive border-white/15 text-white/60 hover:border-white/40 hover:text-white'
                 }`}
                 style={
                   activeCategory.id === category.id
@@ -75,19 +75,19 @@ export default function ProductsPage({
           </div>
 
           <label className="flex min-w-[230px] items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 focus-within:border-emerald-300/70">
-            <Search className="h-4 w-4 text-white/45" />
+            <Search className="theme-product-muted h-4 w-4 text-white/45" />
             <input
               value={query}
               onChange={(event: ChangeEvent<HTMLInputElement>) => setQuery(event.target.value)}
               placeholder="Search this category"
-              className="min-w-0 flex-1 bg-transparent font-body text-xs text-white outline-none placeholder:text-white/40"
+              className="theme-product-input min-w-0 flex-1 bg-transparent font-body text-xs text-white outline-none placeholder:text-white/40"
             />
           </label>
         </div>
 
         <section
           id={`products-${activeCategory.id}`}
-          className="mt-8 overflow-hidden rounded-3xl"
+          className="mt-8 overflow-hidden rounded-3xl text-white"
           style={{ backgroundColor: activeCategory.color }}
         >
           <div className="grid gap-8 p-5 sm:p-8 md:grid-cols-[0.75fr_1.25fr] md:p-10 lg:gap-14">

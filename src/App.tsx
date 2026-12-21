@@ -24,8 +24,17 @@ function preload(src: string) {
 export default function App() {
   const [page, setPage] = useState<Page>('home');
   const [productCategory, setProductCategory] = useState<string | undefined>();
+  const [darkMode, setDarkMode] = useState<boolean>(() =>
+    typeof window !== 'undefined' && window.localStorage.getItem('arundhiya-theme') === 'dark'
+  );
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [quoteCategory, setQuoteCategory] = useState<string | undefined>();
+
+  useEffect(() => {
+    document.documentElement.style.colorScheme = darkMode ? 'dark' : 'light';
+    document.body.classList.toggle('app-dark', darkMode);
+    window.localStorage.setItem('arundhiya-theme', darkMode ? 'dark' : 'light');
+  }, [darkMode]);
 
   useEffect(() => {
     let cancelled = false;
@@ -71,11 +80,13 @@ export default function App() {
   }, []);
 
   return (
-    <div className="font-body antialiased">
+    <div className={`site-shell font-body antialiased ${darkMode ? 'theme-dark' : 'theme-light'}`}>
       <Navbar
         onQuote={openQuote}
         onNavigate={navigate}
         productsPage={page === 'products'}
+        darkMode={darkMode}
+        onToggleTheme={() => setDarkMode((current) => !current)}
       />
       {page === 'products' ? (
         <ProductsPage onBack={backToHome} initialCategory={productCategory} />
