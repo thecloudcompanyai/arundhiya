@@ -11,6 +11,7 @@ import ProductsPage from '@/components/ProductsPage';
 import { CATEGORIES } from '@/lib/data';
 
 type Page = 'home' | 'products';
+type Theme = 'light' | 'dark' | 'neon';
 
 function preload(src: string) {
   return new Promise<void>((resolve) => {
@@ -24,17 +25,22 @@ function preload(src: string) {
 export default function App() {
   const [page, setPage] = useState<Page>('home');
   const [productCategory, setProductCategory] = useState<string | undefined>();
-  const [darkMode, setDarkMode] = useState<boolean>(() =>
-    typeof window !== 'undefined' && window.localStorage.getItem('arundhiya-theme') === 'dark'
-  );
+  const [theme, setTheme] = useState<Theme>(() => {
+    if (typeof window === 'undefined') return 'light';
+    const savedTheme = window.localStorage.getItem('arundhiya-theme');
+    return savedTheme === 'dark' || savedTheme === 'neon' ? savedTheme : 'light';
+  });
+  const darkMode = theme === 'dark';
+  const neonMode = theme === 'neon';
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [quoteCategory, setQuoteCategory] = useState<string | undefined>();
 
   useEffect(() => {
-    document.documentElement.style.colorScheme = darkMode ? 'dark' : 'light';
+    document.documentElement.style.colorScheme = theme === 'light' ? 'light' : 'dark';
     document.body.classList.toggle('app-dark', darkMode);
-    window.localStorage.setItem('arundhiya-theme', darkMode ? 'dark' : 'light');
-  }, [darkMode]);
+    document.body.classList.toggle('app-neon', neonMode);
+    window.localStorage.setItem('arundhiya-theme', theme);
+  }, [darkMode, neonMode, theme]);
 
   useEffect(() => {
     let cancelled = false;
@@ -80,13 +86,18 @@ export default function App() {
   }, []);
 
   return (
-    <div className={`site-shell font-body antialiased ${darkMode ? 'theme-dark' : 'theme-light'}`}>
+    <div
+      className={`site-shell font-body antialiased ${
+        darkMode ? 'theme-dark' : neonMode ? 'theme-neon' : 'theme-light'
+      }`}
+    >
       <Navbar
         onQuote={openQuote}
         onNavigate={navigate}
         productsPage={page === 'products'}
-        darkMode={darkMode}
-        onToggleTheme={() => setDarkMode((current) => !current)}
+        theme={theme}
+        onToggleTheme={() => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))}
+        onToggleNeon={() => setTheme((current) => (current === 'neon' ? 'light' : 'neon'))}
       />
       {page === 'products' ? (
         <ProductsPage onBack={backToHome} initialCategory={productCategory} />

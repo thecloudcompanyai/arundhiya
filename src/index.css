@@ -137,6 +137,141 @@ body.app-dark {
   color: rgba(23, 61, 39, 0.45) !important;
 }
 
+.theme-neon {
+  background: #060812;
+  color: #f5faff;
+}
+
+.theme-neon .theme-explore {
+  background-color: #050816 !important;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(0, 245, 212, 0.2), transparent 28%),
+    radial-gradient(circle at 88% 72%, rgba(255, 79, 216, 0.18), transparent 30%);
+}
+
+.theme-neon .theme-explore-heading,
+.theme-neon .theme-catalogue-heading,
+.theme-neon .theme-industries-heading {
+  color: #f5faff !important;
+  text-shadow: 0 0 24px rgba(0, 245, 212, 0.22);
+}
+
+.theme-neon .theme-explore .text-emerald-300,
+.theme-neon .theme-catalogue .text-emerald-300,
+.theme-neon .theme-industries .text-emerald-300,
+.theme-neon .theme-products-header .text-emerald-300 {
+  color: #00f5d4 !important;
+}
+
+.theme-neon .theme-explore button {
+  box-shadow: 0 12px 34px rgba(0, 245, 212, 0.12);
+}
+
+.theme-neon .theme-catalogue {
+  background-color: #080b1f !important;
+  background-image: linear-gradient(120deg, rgba(0, 245, 212, 0.08), transparent 45%, rgba(255, 79, 216, 0.08));
+}
+
+.theme-neon .theme-catalogue-tab-inactive {
+  background: rgba(0, 245, 212, 0.08) !important;
+  color: rgba(245, 250, 255, 0.72) !important;
+}
+
+.theme-neon .theme-catalogue-tab-inactive:hover {
+  background: rgba(255, 79, 216, 0.16) !important;
+  color: #ffffff !important;
+}
+
+.theme-neon .theme-industries {
+  background: #07131d !important;
+  background-image: radial-gradient(circle at 80% 20%, rgba(78, 161, 255, 0.16), transparent 32%);
+}
+
+.theme-neon .theme-industry-card {
+  border-color: rgba(0, 245, 212, 0.24) !important;
+  box-shadow: inset 0 0 24px rgba(0, 245, 212, 0.025);
+}
+
+.theme-neon .theme-industry-card:hover {
+  border-color: rgba(215, 255, 56, 0.75) !important;
+  background: rgba(0, 245, 212, 0.08) !important;
+}
+
+.theme-neon .theme-industry-label {
+  color: rgba(245, 250, 255, 0.82) !important;
+}
+
+.theme-neon .theme-footer {
+  background: #070819 !important;
+  background-image: radial-gradient(circle at 20% 30%, rgba(255, 79, 216, 0.12), transparent 30%);
+}
+
+.theme-neon .theme-footer-card {
+  background: linear-gradient(120deg, rgba(0, 245, 212, 0.18), rgba(255, 79, 216, 0.13)) !important;
+  border: 1px solid rgba(0, 245, 212, 0.25);
+}
+
+.theme-neon .theme-products-page {
+  background: #060812 !important;
+  background-image: radial-gradient(circle at 90% 12%, rgba(0, 245, 212, 0.15), transparent 28%);
+}
+
+.theme-neon .theme-product-tab-inactive {
+  border-color: rgba(0, 245, 212, 0.24) !important;
+  color: rgba(245, 250, 255, 0.68) !important;
+}
+
+.theme-neon .theme-product-tab-inactive:hover {
+  border-color: rgba(215, 255, 56, 0.75) !important;
+  color: #ffffff !important;
+}
+
+.theme-neon .theme-products-controls {
+  border-color: rgba(0, 245, 212, 0.24) !important;
+}
+
+.theme-neon .theme-products-controls label {
+  border-color: rgba(0, 245, 212, 0.26) !important;
+  background: rgba(0, 245, 212, 0.05) !important;
+}
+
+.theme-neon .theme-products-page .theme-product-muted {
+  color: rgba(245, 250, 255, 0.68) !important;
+}
+
+.theme-neon .theme-product-input::placeholder {
+  color: rgba(245, 250, 255, 0.42) !important;
+}
+
+.theme-neon .theme-about {
+  background: #0a1320 !important;
+  color: #f5faff !important;
+  background-image: linear-gradient(120deg, rgba(0, 245, 212, 0.08), transparent 45%, rgba(78, 161, 255, 0.1));
+}
+
+.theme-neon .theme-about .text-ink {
+  color: #f5faff !important;
+}
+
+.theme-neon .theme-about [class*='text-ink/'] {
+  color: rgba(245, 250, 255, 0.72) !important;
+}
+
+.theme-neon .theme-about .bg-white {
+  background: rgba(0, 245, 212, 0.1) !important;
+  border: 1px solid rgba(0, 245, 212, 0.22);
+  color: #f5faff;
+}
+
+.theme-neon .theme-about .text-emerald-700 {
+  color: #00f5d4 !important;
+}
+
+body.app-neon {
+  background: #060812;
+  color: #f5faff;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
