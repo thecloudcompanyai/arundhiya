@@ -138,138 +138,150 @@ body.app-dark {
 }
 
 .theme-neon {
-  background: #060812;
-  color: #f5faff;
+  background: #f7fbff;
+  color: #12213a;
 }
 
 .theme-neon .theme-explore {
-  background-color: #050816 !important;
+  background-color: #f2ffff !important;
   background-image:
-    radial-gradient(circle at 12% 18%, rgba(0, 245, 212, 0.2), transparent 28%),
-    radial-gradient(circle at 88% 72%, rgba(255, 79, 216, 0.18), transparent 30%);
+    radial-gradient(circle at 12% 18%, rgba(0, 245, 212, 0.24), transparent 28%),
+    radial-gradient(circle at 88% 72%, rgba(255, 79, 216, 0.2), transparent 30%);
 }
 
 .theme-neon .theme-explore-heading,
 .theme-neon .theme-catalogue-heading,
 .theme-neon .theme-industries-heading {
-  color: #f5faff !important;
-  text-shadow: 0 0 24px rgba(0, 245, 212, 0.22);
+  color: #12213a !important;
+  text-shadow: 0 0 24px rgba(0, 245, 212, 0.28);
 }
 
 .theme-neon .theme-explore .text-emerald-300,
 .theme-neon .theme-catalogue .text-emerald-300,
 .theme-neon .theme-industries .text-emerald-300,
 .theme-neon .theme-products-header .text-emerald-300 {
-  color: #00f5d4 !important;
+  color: #007d6f !important;
 }
 
 .theme-neon .theme-explore button {
-  box-shadow: 0 12px 34px rgba(0, 245, 212, 0.12);
+  box-shadow: 0 12px 34px rgba(0, 245, 212, 0.22);
 }
 
 .theme-neon .theme-catalogue {
-  background-color: #080b1f !important;
-  background-image: linear-gradient(120deg, rgba(0, 245, 212, 0.08), transparent 45%, rgba(255, 79, 216, 0.08));
+  background-color: #fff4fb !important;
+  background-image: linear-gradient(120deg, rgba(0, 245, 212, 0.13), transparent 45%, rgba(255, 79, 216, 0.13));
 }
 
 .theme-neon .theme-catalogue-tab-inactive {
-  background: rgba(0, 245, 212, 0.08) !important;
-  color: rgba(245, 250, 255, 0.72) !important;
+  background: rgba(0, 125, 111, 0.09) !important;
+  color: rgba(18, 33, 58, 0.72) !important;
 }
 
 .theme-neon .theme-catalogue-tab-inactive:hover {
   background: rgba(255, 79, 216, 0.16) !important;
-  color: #ffffff !important;
+  color: #12213a !important;
 }
 
 .theme-neon .theme-industries {
-  background: #07131d !important;
-  background-image: radial-gradient(circle at 80% 20%, rgba(78, 161, 255, 0.16), transparent 32%);
+  background: #eefaff !important;
+  background-image: radial-gradient(circle at 80% 20%, rgba(78, 161, 255, 0.2), transparent 32%);
 }
 
 .theme-neon .theme-industry-card {
-  border-color: rgba(0, 245, 212, 0.24) !important;
-  box-shadow: inset 0 0 24px rgba(0, 245, 212, 0.025);
+  border-color: rgba(0, 125, 111, 0.28) !important;
+  box-shadow: inset 0 0 24px rgba(0, 245, 212, 0.06);
 }
 
 .theme-neon .theme-industry-card:hover {
-  border-color: rgba(215, 255, 56, 0.75) !important;
-  background: rgba(0, 245, 212, 0.08) !important;
+  border-color: rgba(161, 194, 0, 0.85) !important;
+  background: rgba(0, 245, 212, 0.11) !important;
 }
 
 .theme-neon .theme-industry-label {
-  color: rgba(245, 250, 255, 0.82) !important;
+  color: rgba(18, 33, 58, 0.82) !important;
 }
 
 .theme-neon .theme-footer {
-  background: #070819 !important;
-  background-image: radial-gradient(circle at 20% 30%, rgba(255, 79, 216, 0.12), transparent 30%);
+  background: #fff1fa !important;
+  background-image: radial-gradient(circle at 20% 30%, rgba(255, 79, 216, 0.15), transparent 30%);
 }
 
 .theme-neon .theme-footer-card {
-  background: linear-gradient(120deg, rgba(0, 245, 212, 0.18), rgba(255, 79, 216, 0.13)) !important;
-  border: 1px solid rgba(0, 245, 212, 0.25);
+  background: linear-gradient(120deg, rgba(0, 245, 212, 0.25), rgba(255, 79, 216, 0.2)) !important;
+  border: 1px solid rgba(0, 125, 111, 0.28);
+}
+
+.theme-neon .theme-footer [class*='text-white'] {
+  color: #12213a !important;
+}
+
+.theme-neon .theme-footer [class*='border-white'] {
+  border-color: rgba(18, 33, 58, 0.16) !important;
 }
 
 .theme-neon .theme-products-page {
-  background: #060812 !important;
-  background-image: radial-gradient(circle at 90% 12%, rgba(0, 245, 212, 0.15), transparent 28%);
+  background: #f7fbff !important;
+  background-image: radial-gradient(circle at 90% 12%, rgba(0, 245, 212, 0.2), transparent 28%);
 }
 
 .theme-neon .theme-product-tab-inactive {
-  border-color: rgba(0, 245, 212, 0.24) !important;
-  color: rgba(245, 250, 255, 0.68) !important;
+  border-color: rgba(0, 125, 111, 0.3) !important;
+  color: rgba(18, 33, 58, 0.7) !important;
 }
 
 .theme-neon .theme-product-tab-inactive:hover {
-  border-color: rgba(215, 255, 56, 0.75) !important;
-  color: #ffffff !important;
+  border-color: rgba(161, 194, 0, 0.85) !important;
+  color: #12213a !important;
 }
 
 .theme-neon .theme-products-controls {
-  border-color: rgba(0, 245, 212, 0.24) !important;
+  border-color: rgba(0, 125, 111, 0.28) !important;
 }
 
 .theme-neon .theme-products-controls label {
-  border-color: rgba(0, 245, 212, 0.26) !important;
-  background: rgba(0, 245, 212, 0.05) !important;
+  border-color: rgba(0, 125, 111, 0.3) !important;
+  background: rgba(0, 245, 212, 0.08) !important;
 }
 
 .theme-neon .theme-products-page .theme-product-muted {
-  color: rgba(245, 250, 255, 0.68) !important;
+  color: rgba(18, 33, 58, 0.66) !important;
+}
+
+.theme-neon .theme-product-input {
+  color: #12213a !important;
 }
 
 .theme-neon .theme-product-input::placeholder {
-  color: rgba(245, 250, 255, 0.42) !important;
+  color: rgba(18, 33, 58, 0.44) !important;
 }
 
 .theme-neon .theme-about {
-  background: #0a1320 !important;
-  color: #f5faff !important;
-  background-image: linear-gradient(120deg, rgba(0, 245, 212, 0.08), transparent 45%, rgba(78, 161, 255, 0.1));
+  background: #f1ffff !important;
+  color: #12213a !important;
+  background-image: linear-gradient(120deg, rgba(0, 245, 212, 0.12), transparent 45%, rgba(78, 161, 255, 0.13));
 }
 
 .theme-neon .theme-about .text-ink {
-  color: #f5faff !important;
+  color: #12213a !important;
 }
 
 .theme-neon .theme-about [class*='text-ink/'] {
-  color: rgba(245, 250, 255, 0.72) !important;
+  color: rgba(18, 33, 58, 0.72) !important;
 }
 
 .theme-neon .theme-about .bg-white {
-  background: rgba(0, 245, 212, 0.1) !important;
-  border: 1px solid rgba(0, 245, 212, 0.22);
-  color: #f5faff;
+  background: rgba(0, 245, 212, 0.13) !important;
+  border: 1px solid rgba(0, 125, 111, 0.24);
+  color: #12213a;
 }
 
 .theme-neon .theme-about .text-emerald-700 {
-  color: #00f5d4 !important;
+  color: #007d6f !important;
 }
 
 body.app-neon {
-  background: #060812;
-  color: #f5faff;
+  background: #f7fbff;
+  color: #12213a;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -20,7 +20,8 @@ export default function Navbar({
   const [solid, setSolid] = useState(false);
   const darkMode = theme === 'dark';
   const neonMode = theme === 'neon';
-  const darkHeader = darkMode || neonMode;
+  const solidSurface = solid || productsPage;
+  const darkHeader = !solidSurface || darkMode;
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -37,11 +38,11 @@ export default function Navbar({
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        solid || productsPage
-          ? neonMode
-            ? 'bg-[#080B18]/95 text-white backdrop-blur-md'
-            : darkMode
-              ? 'bg-ink/95 backdrop-blur-md'
+        solidSurface
+          ? darkMode
+            ? 'bg-ink/95 backdrop-blur-md'
+            : neonMode
+              ? 'bg-[#F7FBFF]/90 text-ink backdrop-blur-md shadow-[0_8px_30px_rgba(0,245,212,0.18)]'
               : 'bg-cream/95 text-ink backdrop-blur-md'
           : 'bg-transparent'
       }`}
@@ -151,7 +152,7 @@ export default function Navbar({
       {menuOpen && (
         <div
           className={`px-6 pb-6 backdrop-blur-md lg:hidden ${
-            neonMode ? 'bg-[#080B18]/95' : darkMode ? 'bg-ink/95' : 'bg-cream/95'
+            neonMode ? 'bg-[#F7FBFF]/95' : darkMode ? 'bg-ink/95' : 'bg-cream/95'
           }`}
         >
           <ul className="flex flex-col gap-4">
