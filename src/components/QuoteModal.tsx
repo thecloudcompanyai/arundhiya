@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import { X, Check } from 'lucide-react';
+import { createWhatsAppUrl } from '@/lib/contact';
 
 export default function QuoteModal({
   open,
@@ -14,8 +15,18 @@ export default function QuoteModal({
 
   if (!open) return null;
 
-  const submit = (e: React.FormEvent) => {
+  const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const message = [
+      'Hello Arundhiya Foods & Naturals,',
+      'I would like to make an enquiry.',
+      `Name: ${String(formData.get('name') ?? '')}`,
+      `Work email: ${String(formData.get('email') ?? '')}`,
+      `Category: ${String(formData.get('category') ?? 'Not specified')}`,
+      `Details: ${String(formData.get('details') ?? 'Not specified')}`,
+    ].join('\\n');
+    window.open(createWhatsAppUrl(message), '_blank', 'noopener,noreferrer');
     setSent(true);
   };
 
@@ -40,9 +51,9 @@ export default function QuoteModal({
             <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-emerald-100">
               <Check className="h-7 w-7 text-emerald-700" />
             </span>
-            <h3 className="mt-5 font-display text-xl uppercase">Request Received</h3>
+            <h3 className="mt-5 font-display text-xl uppercase">WhatsApp Enquiry Ready</h3>
             <p className="mt-2 font-body text-sm text-ink/70">
-              Our sourcing team will get back to you within 24 hours.
+              Your enquiry has been opened in WhatsApp. Send the message there to contact our team.
             </p>
             <button
               onClick={onClose}
@@ -60,21 +71,32 @@ export default function QuoteModal({
             <form onSubmit={submit} className="mt-6 space-y-4">
               <input
                 required
+                name="name"
                 placeholder="Your name"
                 className="w-full rounded-xl border border-ink/15 bg-white px-4 py-3 font-body text-sm outline-none focus:border-emerald-600"
               />
               <input
                 required
+                name="email"
                 type="email"
                 placeholder="Work email"
                 className="w-full rounded-xl border border-ink/15 bg-white px-4 py-3 font-body text-sm outline-none focus:border-emerald-600"
               />
               <select
+                name="category"
                 defaultValue={defaultCategory ?? ''}
                 className="w-full rounded-xl border border-ink/15 bg-white px-4 py-3 font-body text-sm outline-none focus:border-emerald-600"
               >
                 <option value="">Select ingredient category</option>
-                {['Spices', 'Fruit Powders', 'Natural Colours', 'Vegetable Powders', 'Essential Oils', 'Herbal Extracts'].map(
+                {[
+                  'Essential & Aromatic Oils',
+                  'Oleoresins',
+                  'Herbal Powders & Extracts',
+                  'Fruit Powders',
+                  'Vegetable Powders',
+                  'Natural Food Colours',
+                  'Spices & Masala Powders',
+                ].map(
                   (c) => (
                     <option key={c} value={c}>
                       {c}
@@ -84,6 +106,7 @@ export default function QuoteModal({
               </select>
               <textarea
                 rows={3}
+                name="details"
                 placeholder="Quantity, spec or application details"
                 className="w-full resize-none rounded-xl border border-ink/15 bg-white px-4 py-3 font-body text-sm outline-none focus:border-emerald-600"
               />

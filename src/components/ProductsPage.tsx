@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useState, type ChangeEvent } from 'react';
 import { ArrowLeft, MessageCircle, Search } from 'lucide-react';
 import { PRODUCT_CATEGORIES } from '@/lib/products';
-
-const WHATSAPP_NUMBER = '919876543210';
+import { createWhatsAppUrl } from '@/lib/contact';
 
 export default function ProductsPage({
   onBack,
@@ -107,9 +106,9 @@ export default function ProductsPage({
                   {activeCategory.name}
                 </h2>
                 <a
-                  href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                  href={createWhatsAppUrl(
                     `Hi Arundhiya Foods & Naturals, I am interested in ${activeCategory.name}. Please share the product details and availability.`
-                  )}`}
+                  )}
                   target="_blank"
                   rel="noreferrer"
                   className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#D9A441] px-5 py-3 font-condensed text-xs font-semibold uppercase tracking-[0.16em] text-ink transition hover:bg-[#F0D48A]"

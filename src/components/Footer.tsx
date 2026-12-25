@@ -1,4 +1,5 @@
 import { PRODUCT_CATEGORIES } from '@/lib/products';
+import { WHATSAPP_DISPLAY_NUMBER } from '@/lib/contact';
 
 export default function Footer({ onQuote }: { onQuote: () => void }) {
   return (
@@ -53,7 +54,7 @@ export default function Footer({ onQuote }: { onQuote: () => void }) {
             <p className="font-condensed text-xs uppercase tracking-[0.25em] text-white/40">Contact</p>
             <ul className="mt-4 space-y-2 font-body text-sm text-white/70">
               <li>hello@arundhiyafoods.in</li>
-              <li>+91 98765 43210</li>
+              <li>{WHATSAPP_DISPLAY_NUMBER}</li>
               <li>Coimbatore, Tamil Nadu, India</li>
             </ul>
           </div>
