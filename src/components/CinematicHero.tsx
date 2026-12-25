@@ -217,7 +217,8 @@ export default function CinematicHero({
             <img
               src={category.heroImage}
               alt={category.name}
-              loading="eager"
+              loading={i === 0 ? 'eager' : 'lazy'}
+              fetchPriority={i === 0 ? 'high' : 'low'}
               decoding="async"
               className="relative mx-auto block max-h-[34vh] w-full object-contain md:max-h-[68vh]"
             />

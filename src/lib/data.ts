@@ -20,8 +20,8 @@ export const CATEGORIES: IngredientCategory[] = [
     description:
       'Whole and ground spices sourced directly from certified farms across India.',
     items: ['Turmeric', 'Red Chilli', 'Coriander', 'Black Pepper', 'Cumin', 'Cinnamon'],
-    heroImage: '/spices.png',
-    cardImage: '/spices.png',
+    heroImage: '/spices.webp',
+    cardImage: '/spices.webp',
   },
   {
     id: 'fruit-powders',
@@ -32,8 +32,8 @@ export const CATEGORIES: IngredientCategory[] = [
     description:
       'Spray-dried fruit powders that retain the flavour, colour and nutrition of the source fruit.',
     items: ['Mango', 'Strawberry', 'Banana', 'Pomegranate', 'Amla', 'Papaya'],
-    heroImage: '/fruit-powders.png',
-    cardImage: '/fruit-powders.png',
+    heroImage: '/fruit-powders.webp',
+    cardImage: '/fruit-powders.webp',
   },
   {
     id: 'natural-colours',
@@ -44,8 +44,8 @@ export const CATEGORIES: IngredientCategory[] = [
     description:
       'Plant-derived food colours for clean-label beverage, confectionery and dairy applications.',
     items: ['Beetroot Red', 'Turmeric Yellow', 'Paprika Orange', 'Butterfly Pea Blue', 'Spinach Green', 'Hibiscus'],
-    heroImage: '/natural-colours_(1).png',
-    cardImage: '/natural-colours_(1).png',
+    heroImage: '/natural-colours.webp',
+    cardImage: '/natural-colours.webp',
   },
   {
     id: 'vegetable-powders',
@@ -56,8 +56,8 @@ export const CATEGORIES: IngredientCategory[] = [
     description:
       'Dehydrated and spray-dried vegetable powders for soups, seasonings and health foods.',
     items: ['Beetroot', 'Carrot', 'Spinach', 'Tomato', 'Pumpkin', 'Moringa'],
-    heroImage: '/vegetable-powders.png',
-    cardImage: '/vegetable-powders.png',
+    heroImage: '/vegetable-powders.webp',
+    cardImage: '/vegetable-powders.webp',
   },
   {
     id: 'essential-oils',
@@ -68,8 +68,8 @@ export const CATEGORIES: IngredientCategory[] = [
     description:
       'Steam-distilled essential oils and aromatics for food, flavour and personal-care brands.',
     items: ['Eucalyptus', 'Lemongrass', 'Lavender', 'Peppermint', 'Citronella', 'Clove'],
-    heroImage: '/essential-oils.png',
-    cardImage: '/essential-oils.png',
+    heroImage: '/essential-oils.webp',
+    cardImage: '/essential-oils.webp',
   },
   {
     id: 'herbal-extracts',
@@ -80,7 +80,7 @@ export const CATEGORIES: IngredientCategory[] = [
     description:
       'Standardised herbal extracts backed by traceability from farm to formulation.',
     items: ['Moringa', 'Amla', 'Ashwagandha', 'Tulsi', 'Neem', 'Hibiscus'],
-    heroImage: '/herbal-extracts.png',
-    cardImage: '/herbal-extracts.png',
+    heroImage: '/herbal-extracts.webp',
+    cardImage: '/herbal-extracts.webp',
   },
 ];

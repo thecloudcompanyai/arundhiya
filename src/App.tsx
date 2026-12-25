@@ -8,19 +8,9 @@ import Industries from '@/components/Industries';
 import Footer from '@/components/Footer';
 import QuoteModal from '@/components/QuoteModal';
 import ProductsPage from '@/components/ProductsPage';
-import { CATEGORIES } from '@/lib/data';
 
 type Page = 'home' | 'products';
 type Theme = 'light' | 'dark' | 'neon';
-
-function preload(src: string) {
-  return new Promise<void>((resolve) => {
-    const img = new Image();
-    img.onload = () => resolve();
-    img.onerror = () => resolve();
-    img.src = src;
-  });
-}
 
 export default function App() {
   const [page, setPage] = useState<Page>('home');
@@ -41,17 +31,6 @@ export default function App() {
     document.body.classList.toggle('app-neon', neonMode);
     window.localStorage.setItem('arundhiya-theme', theme);
   }, [darkMode, neonMode, theme]);
-
-  useEffect(() => {
-    let cancelled = false;
-    const urls = CATEGORIES.flatMap((category) => [category.heroImage, category.cardImage]);
-    Promise.all(urls.map(preload)).then(() => {
-      if (!cancelled) document.documentElement.style.setProperty('--images-loaded', '1');
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   const openQuote = useCallback(() => {
     setQuoteCategory(undefined);

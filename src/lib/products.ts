@@ -13,7 +13,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     name: 'Essential & Aromatic Oils',
     color: '#075D56',
     colorLight: '#0A7D74',
-    image: '/essential-oils.png',
+    image: '/essential-oils.webp',
     products: [
       'Lemongrass Oil',
       'Citronella Oil',
@@ -46,7 +46,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     name: 'Oleoresins',
     color: '#6B2347',
     colorLight: '#8D3862',
-    image: '/spices.png',
+    image: '/spices.webp',
     products: [
       'Turmeric Oleoresin',
       'Paprika Oleoresin',
@@ -75,7 +75,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     name: 'Herbal Powders & Extracts',
     color: '#173D27',
     colorLight: '#25573A',
-    image: '/herbal-extracts.png',
+    image: '/herbal-extracts.webp',
     products: [
       'Moringa Leaf Powder',
       'Amla Fruit Powder',
@@ -100,7 +100,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     name: 'Fruit Powders',
     color: '#B95D22',
     colorLight: '#D6773A',
-    image: '/fruit-powders.png',
+    image: '/fruit-powders.webp',
     products: [
       'Mango Powder',
       'Banana Powder',
@@ -123,7 +123,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     name: 'Vegetable Powders',
     color: '#315C30',
     colorLight: '#4A7C48',
-    image: '/vegetable-powders.png',
+    image: '/vegetable-powders.webp',
     products: [
       'Beetroot Powder',
       'Carrot Powder',
@@ -145,7 +145,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     name: 'Natural Food Colours',
     color: '#54265F',
     colorLight: '#7A3C8A',
-    image: '/natural-colours_(1).png',
+    image: '/natural-colours.webp',
     products: [
       'Beetroot Red',
       'Turmeric Yellow',
@@ -166,7 +166,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     name: 'Spices & Masala Powders',
     color: '#48152F',
     colorLight: '#8A3559',
-    image: '/spices.png',
+    image: '/spices.webp',
     products: [
       'Coriander Powder',
       'Red Chilli Powder',
