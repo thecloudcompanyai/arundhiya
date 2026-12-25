@@ -53,7 +53,7 @@ export default function Footer({ onQuote }: { onQuote: () => void }) {
           <div>
             <p className="font-condensed text-xs uppercase tracking-[0.25em] text-white/40">Contact</p>
             <ul className="mt-4 space-y-2 font-body text-sm text-white/70">
-              <li>hello@arundhiyafoods.in</li>
+              <li>arundhitafoods05@gmail.com</li>
               <li>{WHATSAPP_DISPLAY_NUMBER}</li>
               <li>Coimbatore, Tamil Nadu, India</li>
             </ul>
